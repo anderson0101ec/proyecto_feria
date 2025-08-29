@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Consultas Artesanías</title>
+  <style>
+    table {
+      width: 80%;
+      margin-bottom: 30px;
+      border-collapse: collapse;
+    }
+    th, td {
+      border: 1px solid #aaa;
+      padding: 8px;
+      text-align: left;
+    }
+    th {
+      background-color: #eee;
+    }
+  </style>
+</head>
+<body>
+  <h1>Consultas de Artesanos y Ventas</h1>
+
+  <h2>🔸 Artesanos con más productos vendidos</h2>
+  <table id="tabla-artesanos">
+    <thead>
+      <tr>
+        <th>ID Artesano</th>
+        <th>Nombre</th>
+        <th>Total Vendidos</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <h2>🔸 Promedio de productos vendidos por tipo</h2>
+  <table id="tabla-productos">
+    <thead>
+      <tr>
+        <th>ID Producto</th>
+        <th>Nombre Producto</th>
+        <th>Promedio Vendido</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <h2>🔸 Ventas por encima del promedio mensual</h2>
+  <table id="tabla-ventas">
+    <thead>
+      <tr>
+        <th>ID Venta</th>
+        <th>Fecha</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    async function cargarDatos() {
+      try {
+        const artesanosRes = await fetch('/api/artesanos-mas-ventas');
+        const productosRes = await fetch('/api/productos-promedio-vendidos');
+        const ventasRes = await fetch('/api/ventas-mayores-al-promedio');
+
+        const artesanos = await artesanosRes.json();
+        const productos = await productosRes.json();
+        const ventas = await ventasRes.json();
+
+        llenarTabla('tabla-artesanos', artesanos);
+        llenarTabla('tabla-productos', productos);
+        llenarTabla('tabla-ventas', ventas);
+      } catch (err) {
+        console.error('Error cargando datos:', err);
+      }
+    }
+
+    function llenarTabla(idTabla, datos) {
+      const tbody = document.getElementById(idTabla).querySelector('tbody');
+      tbody.innerHTML = '';
+      datos.forEach(fila => {
+        const tr = document.createElement('tr');
+        Object.values(fila).forEach(valor => {
+          const td = document.createElement('td');
+          td.textContent = valor;
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+    }
+
+    window.onload = cargarDatos;
+  </script>
+  <script src="index.js"></script>
+</body>
+</html>
