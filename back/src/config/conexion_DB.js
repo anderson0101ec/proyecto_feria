@@ -8,7 +8,7 @@ const pool = mysql.createPool({
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME || 'venta_artesano',
     waitForConnections: true,
-    connectionlionLimit: 10,
+    connectionLimit: 10,
     queueLimit: 0
 });
 module.exports = pool;
